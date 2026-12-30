@@ -3,6 +3,7 @@ import dotenv from 'dotenv';
 import cors from 'cors';
 import connectDb from './config/database.js';
 import errorHandler from './middleware/errorHandler.js'
+import authRoute from './routes/authRoute.js'
 
 
 dotenv.config();
@@ -30,7 +31,7 @@ app.get("/api/health", (req , res) => {
 })
 
 
-
+app.use('/api/auth' , authRoute)
 app.use(errorHandler)
 
 

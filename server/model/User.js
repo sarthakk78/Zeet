@@ -13,7 +13,7 @@ const userSchema = new  mongoose.Schema({
 
     email:{
         type:String,
-        required : [true ,   'Please provide a name !'],
+        required : [true ,   'Please provide a email !'],
         trim : true,
         unique:true,
         lowercase : true,
@@ -38,18 +38,18 @@ const userSchema = new  mongoose.Schema({
 
 
 //  hash the pass before saving to DB
-userSchema.pre('save' , async function (next) {
+userSchema.pre('save' , async function () {
        if(!this.isModified('password')){
-               return next();
+               return ;
        }
 
-       const salt = await bcryptjs.getSalt(12);
-       this.password = bcryptjs.hash(this.password , salt);
-       next();
+       const salt = await bcryptjs.genSalt(12);
+       this.password =await bcryptjs.hash(this.password , salt);
+      
 })
 
 
-userSchema.method.matchPassword = async function (eneteredPassword) {
+userSchema.methods.matchPassword = async function (eneteredPassword) {
          return await bcryptjs.compare (eneteredPassword , this.password);
 }
 
