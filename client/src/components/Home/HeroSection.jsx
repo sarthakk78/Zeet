@@ -1,23 +1,13 @@
-    
-    
-    
-    
-    import {useAuth} from "../../hooks/useAuth.js";
-    import { FaRocket } from "react-icons/fa";
-    import { APP_CONFIG } from "../../utils/constants.js";
-    import { Link } from "react-router-dom";
-    import { ROUTES } from "../../utils/constants.js";
-    import { FaArrowRight, FaCheckCircle } from "react-icons/fa";
-    
-    
-    
-    
-    
-    const HeroSection = () => {
-           const {isAuthenticated} = useAuth();
+import React from "react";
+import { useAuth } from "../../context/AuthContext.jsx";
+import { FaArrowRight, FaCheckCircle, FaRocket } from "react-icons/fa";
+import { APP_CONFIG, ROUTES } from "../../utils/constants.js";
+import { Link } from "react-router-dom";
 
-           return (
-                 <section className="relative pt-32 pb-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 overflow-hidden">
+const HeroSection = () => {
+  const { isAuthenticated } = useAuth();
+  return (
+    <section className="relative pt-32 pb-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 overflow-hidden">
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute -top-40 -right-40 w-80 h-80 bg-blue-300 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob"></div>
         <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-purple-300 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob animation-delay-2000"></div>
@@ -25,16 +15,16 @@
         <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-indigo-300 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob animation-delay-4000"></div>
       </div>
 
-      <div className="relative  max-w-7xl mx-auto">
-        <div className="text-center ">
-          <div className="inline-flex items-center px-4  py-2 bg-blue-100 rounded-full text-blue-800 text-sm font-medium mb-8">
-            <FaRocket className="w-4 h-4 mr-2   " />
+      <div className="relative max-w-7xl mx-auto">
+        <div className="text-center">
+          <div className="inline-flex items-center px-4 py-2 bg-blue-100 rounded-full text-blue-800 text-sm font-medium mb-8">
+            <FaRocket className="w-4 h-4 mr-2" />
             {APP_CONFIG.HOME_CONTENT.HERO.BADGE_TEXT}
           </div>
 
-          <h1 className=" text-5xl md:text-6xl lg:text-7xl font-bold text-gray-900 mb-6">
+          <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-gray-900 mb-6">
             {APP_CONFIG.HOME_CONTENT.HERO.HEADING}
-            <span className=" h-24 block bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+            <span className="block bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
               {APP_CONFIG.HOME_CONTENT.HERO.HEADING_HIGHLIGHT}
             </span>
           </h1>
@@ -44,7 +34,7 @@
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            {!isAuthenticated ? (
+            {isAuthenticated ? (
               <Link
                 to={ROUTES.DASHBOARD}
                 className="px-8 py-4 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl hover:from-blue-700 hover:to-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 font-semibold text-lg transition-all transform hover:scale-105 flex items-center"
@@ -85,9 +75,7 @@
         </div>
       </div>
     </section>
+  );
+};
 
-           )
-    }
-
-
-    export default HeroSection;
+export default HeroSection;

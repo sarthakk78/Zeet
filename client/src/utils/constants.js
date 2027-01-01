@@ -1,4 +1,8 @@
-
+/**
+ * Application Constants
+ * 
+ * Centralized constants used throughout the app
+ */
 
 export const API_ENDPOINTS = {
   AUTH: {
@@ -37,7 +41,7 @@ export const ZEGO_CONFIG = {
  */
 export const APP_CONFIG = {
   // Brand Information
-  APP_NAME: 'SyncUp',
+  APP_NAME: 'Live Classes',
   APP_DESCRIPTION: 'Connect, learn, and grow together with our live class platform. Host or join interactive sessions with HD video, real-time chat, and seamless collaboration.',
   APP_TAGLINE: 'Connect, Learn, Grow Together',
   

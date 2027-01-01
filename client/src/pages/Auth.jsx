@@ -1,104 +1,94 @@
+import React, { useEffect, useState } from 'react'
+import { useLocation, useNavigate } from 'react-router-dom'
+import { ROUTES } from '../utils/constants.js';
+import { useAuth } from '../context/AuthContext.jsx';
+import AuthForm from '../components/Home/AuthForm.jsx';
 
-import {useLocation , useNavigate} from 'react-router-dom'
-import {useState} from 'react'
-import {ROUTES} from '../utils/constants.js'
-import {useAuth} from '../hooks/useAuth.js'
-import {useEffect} from 'react'
-import AuthForm from '../components/Home/AuthForm.jsx'
+const Auth = () => {
+  const location =  useLocation();
+  const navigate = useNavigate();
 
-
-    const Auth = () => {
-            const location =useLocation();
-            const navigate =useNavigate();
-
-
-            const mode = location.pathname === ROUTES.REGISTER ? 'register' : 'login';
-            const [formData , setFormData]=useState({
-                name:'',
-                email:'',
-                password:'',
-                confirmPassword:''
-            });
-
-            const [localError , setLocalError] = useState('');
-
-            const {login, register , loading , error, isAuthenticated} = useAuth();
-
-            useEffect(() => {
-                if(!isAuthenticated){
-                    navigate(ROUTES.HOME);
-                }
-            
-            }, [isAuthenticated, navigate]); 
+  const mode = location.pathname === ROUTES.REGISTER ? 'register' : 'login';
 
 
-            const handleChange = (e) => {
-                setFormData({
-                    ...formData,
-                    [e.target.name]: e.target.value
-                }); 
-                setLocalError('');
-            }
-            
+  const [formData, setFormData] = useState({
+    name:'',
+    email:'',
+    password:"",
+    confirmPassword:""
+  });
+  const [localError,setLocalError] = useState('');
 
-            const handleSubmit = async (e) => {
-                e.preventDefault();
-                setLocalError('');
-                if(mode==='login'){
-                    if(!formData.email || !formData.password){
-                        setLocalError('Please fill in all fields');
-                        return;
-                }
-                const result= await login(formData.email , formData.password);
-                if(result.success){
-                    navigate(ROUTES.DASHBOARD);
-                }
-                else{
-                     if(!formData.email || !formData.password || !formData.name ){
-                        setLocalError('Please fill in all fields');
-                        return;
-                      }
-
-                     if(formData.password.length < 6){ 
-                        setLocalError('Password must be at least 6 characters');
-                        return;
-                     } 
-
-                     if(formData.password !== formData.confirmPassword){
-                        setLocalError('Passwords do not match');
-                        return;
-                     }
+  const {login,register,loading,error,isAuthenticated} = useAuth();
 
 
-
-                      const result= await login( formData.name , formData.email , formData.password);
-                        if(result.success){
-                            navigate(ROUTES.DASHBOARD);
-                     }
-                }
-
-
-            }
-
-            
+   useEffect(() => {
+    if(isAuthenticated){
+      navigate(ROUTES.DASHBOARD)
+    }
+   },[isAuthenticated,navigate])
 
 
-            return (
-                <AuthForm
-                mode={mode}
-                formData={formData}
-                onChange={handleChange}
-                onSubmit={handleSubmit}
-                loading={loading}
-                error={error }
-                localError={localError}
-                />
-            )
+   const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value
+    });
+    setLocalError('')
+   }
 
-           
 
-        }
+   const handleSubmit = async(e) => {
+    e.preventDefault();
+    setLocalError('');
+    if(mode === 'login'){
+      if(!formData.email || !formData.password){
+        setLocalError('Please fill in all fields');
+        return;
+      }
+
+      const result = await login(formData.email, formData.password);
+      if(result.success){
+        navigate(ROUTES.DASHBOARD)
+      }
+    }else{
+         if(!formData.name || !formData.email || !formData.password){
+        setLocalError('Please fill in all fields')
+        return;
+      }
+
+      if(formData.password.length < 6){
+        setLocalError('Password must be at least 6 characters');
+        return;
+      }
+
+
+            if(formData.password !== formData.confirmPassword){
+        setLocalError('Password do not match');
+        return;
+      }
+
+
+
+      const result = await register(formData.name,formData.email, formData.password);
+      if(result.success){
+        navigate(ROUTES.DASHBOARD)
+      }
+
 
     }
+   }
+  return (
+    <AuthForm
+     mode={mode}
+     formData={formData}
+     onChange={handleChange}
+     onSubmit={handleSubmit}
+     loading={loading}
+     error={error}
+     localError={localError}
+    />
+  )
+}
 
-    export default Auth;
+export default Auth

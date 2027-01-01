@@ -42,6 +42,7 @@ router.post("/register" ,
         .notEmpty()
         .withMessage('Password must contain atleast 6 characters'),
     ],
+    console.log('Validation middleware called'),
     handleValidationError,
     register
 )
@@ -67,6 +68,7 @@ router.post("/login" ,
           .notEmpty()
         .withMessage('Password must contain atleast 6 characters'),
     ],
+    console.log('Validation middleware called'),
     handleValidationError,
     login
 )

@@ -1,1 +1,6 @@
-export {useAuth} from  '../context/AuthContext.jsx'
+
+
+
+//Re-export of useAth from AuthContext
+
+export {useAuth} from '../context/AuthContext.jsx'

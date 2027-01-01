@@ -1,5 +1,5 @@
 import React from 'react'
-import { APP_CONFIG } from '../../utils/constants'
+import { APP_CONFIG } from '../../utils/constants.js';
 import { FaCheckCircle, FaVideo } from 'react-icons/fa';
 
 const BenefitsSection = () => {

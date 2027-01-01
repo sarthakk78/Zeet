@@ -1,4 +1,12 @@
+/**
+ * Helper Functions
+ * 
+ * Reusable utility functions
+ */
 
+/**
+ * Format date to readable string
+ */
 export const formatDate = (date) => {
   return new Date(date).toLocaleString();
 };
@@ -23,7 +31,3 @@ export const copyToClipboard = async (text) => {
     return false;
   }
 };
-
-
-
-
