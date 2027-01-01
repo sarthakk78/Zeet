@@ -1,4 +1,4 @@
-import User from "../model/user.js"; 
+import User from "../model/User.js"; 
 import { generateToken } from "../utils/jwt.js";
 
 export const register = async (req, res, next) => {

@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useState } from "react"
 import api from '../service/api'
 import { API_ENDPOINTS } from './../utils/constants.js';
-// import { useAuth } from "../hooks/useAuth.js";
+
 
 
 
@@ -27,7 +27,7 @@ export const AuthProvider = ({children}) =>{
                 return;
             }
             try {
-                 const response = api.get(API_ENDPOINTS.AUTH.ME )
+                 const response = await api.get(API_ENDPOINTS.AUTH.ME )
                  setUser(response.data?.data?.user)
             } catch (error) {
                 localStorage.removeItem('token');
