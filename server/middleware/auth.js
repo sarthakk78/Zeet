@@ -9,7 +9,7 @@ export const protect = async (req , res , next ) => {
             token = req.headers.authorization.split(' ')[1];  //Extracr the token
         }
         if(!token){
-            res.status(401).json({
+          return  res.status(401).json({
                 success : false,
                 error :" Un-authorized user / No token provided",
             })

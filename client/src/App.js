@@ -53,7 +53,7 @@ function App() {
               secondary: '#fff'
             }
           }
-         }}
+         }} 
       />
       <div className='min-h-screen flex flex-col bg-gray-50'>
          <Routes>
@@ -99,8 +99,7 @@ function App() {
               </ProtectedRoute>
             }
           />
-
-                                      <Route 
+         <Route 
           
             path={ROUTES.HOST}
             element={
@@ -112,7 +111,7 @@ function App() {
             }
           />
 
-                                                <Route 
+            <Route 
           
             path={ROUTES.JOIN}
             element={
